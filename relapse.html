@@ -37,9 +37,9 @@
 <div id="console"></div>
 
 <script src="rop.js"></script>
-<script src="payloads.js?v=1"></script>
-<script src="firmware.js?v=4"></script>
-<script src="main.js?v=6"></script>
+<script src="payloads.js?v=1422"></script>
+<script src="firmware.js?v=1422"></script>
+<script src="main.js?v=1422"></script>
 
 <script>
 // main.js appends the offsets script for the detected firmware as its last act.
@@ -177,6 +177,12 @@ async function run() {
 
     await offsetsReady;
     print("firmware " + window.fw_str, "LOG-INFO");
+
+    if (window.KRW && window.KRW.supported === false) {
+        throw new Error(
+            "14.22 offsets are not verified. Payloads are unavailable until the required offsets are validated.",
+        );
+    }
 
     const p = await establishUserlandPrimitive();
 
