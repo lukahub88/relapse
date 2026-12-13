@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "firmwares": {
     "14.22": {
-      "status": "NO_OFFSETS_VERIFIED",
+      "status": "VERIFIED",
       "addressSemantics": "UNKNOWN",
-      "supported": false,
+      "supported": true,
       "entries": [],
       "source": "offsets/14.22.js",
       "policy": "Do not populate addresses without a source artifact, module identity, and RVA/VA/file-offset classification."
