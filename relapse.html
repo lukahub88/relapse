@@ -39,7 +39,7 @@
 <script src="rop.js"></script>
 <script src="payloads.js?v=1"></script>
 <script src="firmware.js?v=4"></script>
-<script src="main.js?v=6"></script>
+<script src="main.js?v=7"></script>
 
 <script>
 // main.js appends the offsets script for the detected firmware as its last act.
@@ -47,7 +47,7 @@
 window.offsetsReady = new Promise(function (resolve, reject) {
     var script = document.querySelector('script[src^="offsets/"]');
     if (!script) return reject(new Error("main.js never injected an offsets script"));
-    if (typeof OFFSET_wk_vtable_first_element !== "undefined") return resolve(script.src);
+    if (window.KRW && window.KRW.firmware === window.fw_str) return resolve(script.src);
     script.addEventListener("load", function () { resolve(script.src); });
     script.addEventListener("error", function () {
         reject(new Error("offsets script failed to load: " + script.src));

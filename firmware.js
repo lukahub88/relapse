@@ -2,7 +2,7 @@
   "use strict";
 
   const SUPPORTED = [
-    "14.22,"
+    "14.22",
   ];
 
   const USER_AGENT_VERSION = /PlayStation 5\/(\d+\.\d+)/;
