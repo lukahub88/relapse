@@ -72,16 +72,9 @@ window.offsetsReady = new Promise(function (resolve, reject) {
 </script>
 
 <script type="module">
-// The core module URL here and in mem.js MUST be identical. In ES modules the URL is
-// the module identity, so a mismatch loads two separate core.js instances: this
-// file would establish the primitive on one while mem.js promotes the other.
-import { establishPrimitive, fakeCellReleased, CORE_INSTANCE } from "./core-v137.js";
-import { installWindowP, pairStatus, memCoreInstance } from "./mem.js?v=137";
-
-if (CORE_INSTANCE !== memCoreInstance)
-    throw new Error("core.js module skew: index.html and mem.js imported different ?v= URLs");
-
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+let coreModule = null;
+let memoryModule = null;
 
 var __bseq=0;function __bcn(m){try{new Image().src="log/LT-s"+(++__bseq)+"-"+encodeURIComponent(String(m)).slice(0,400)+"?t="+Date.now();}catch(e){}}
 function print(message, level) {
@@ -137,12 +130,19 @@ async function establishUserlandPrimitive() {
         return globalThis.p;
     }
 
+    if (coreModule === null) {
+        coreModule = await import("./core-v137.js");
+        memoryModule = await import("./mem.js?v=138");
+        if (coreModule.CORE_INSTANCE !== memoryModule.memCoreInstance)
+            throw new Error("core module skew: core-v137.js and mem.js loaded different instances");
+    }
+
     print("running the WebKit bug (placement retries itself)", "LOG-INFO");
     try { history.replaceState(null, ""); } catch (e) { /* not fatal */ }
     if (typeof globalThis.gc === "function") { try { globalThis.gc(); } catch (e) { /* ditto */ } }
     await sleep(750);
 
-    const carrier = await establishPrimitive({
+    const carrier = await coreModule.establishPrimitive({
         maxAttempts: 64,
         onEvent(tag, detail, attempt) {
             print((typeof attempt === "number" ? "[" + attempt + "] " : "") + tag
@@ -153,21 +153,21 @@ async function establishUserlandPrimitive() {
         },
     });
 
-    installWindowP(carrier, {
+    memoryModule.installWindowP(carrier, {
         onEvent(tag, detail) {
             print(tag + " " + detail, "LOG-DEBUG");
             try { window.__rep(tag, String(detail ?? "").slice(0, 400)); } catch (e) { /* ditto */ }
         },
     });
-    if (!pairStatus.promoted)
-        throw new Error("the primitive pair was not promoted: " + pairStatus.error);
+    if (!memoryModule.pairStatus.promoted)
+        throw new Error("the primitive pair was not promoted: " + memoryModule.pairStatus.error);
 
     if (typeof globalThis.gc === "function") { try { globalThis.gc(); } catch (e) { /* ditto */ } }
     await sleep(1000);
 
     const p = globalThis.p;
     if (!p || typeof p.read8 !== "function") throw new Error("window.p was never published");
-    print("primitive up (fakeCellReleased=" + fakeCellReleased() + ")", "LOG-INFO");
+    print("primitive up (fakeCellReleased=" + coreModule.fakeCellReleased() + ")", "LOG-INFO");
     return p;
 }
 
