@@ -91,7 +91,13 @@ http.createServer((req, res) => {
     if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end("forbidden"); }
     fs.readFile(file, (err, buf) => {
         if (err) { res.writeHead(404); console.log("[404] " + p); return res.end("not found"); }
-        res.writeHead(200, { "Content-Type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream" });
+        const extension = path.extname(file).toLowerCase();
+        const headers = {
+            "Content-Type": MIME[extension] || "application/octet-stream"
+        };
+        if (extension === ".html" || extension === ".js")
+            headers["Cache-Control"] = "no-store, must-revalidate";
+        res.writeHead(200, headers);
         res.end(buf);
     });
 }).listen(PORT, () => {
