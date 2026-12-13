@@ -1047,7 +1047,7 @@ async function main(userlandRW, wkOnly = false) {
       security_flags | 0x14,
     );
 
-    await krw.write1(get_kaddr(OFFSET_KERNEL_TARGETID), 0x81); // DEVkit
+    await krw.write1(get_kaddr(OFFSET_KERNEL_TARGETID), 0x82);
 
     let qaf_dword = await krw.read4(get_kaddr(OFFSET_KERNEL_QA_FLAGS));
     await krw.write4(get_kaddr(OFFSET_KERNEL_QA_FLAGS), qaf_dword | 0x10300);

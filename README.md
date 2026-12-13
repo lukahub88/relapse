@@ -1,20 +1,33 @@
-# relapse
+nao quero mais a 13.60 inferior
+# Relapse
 
-PS5 WebKit + kernel exploit chain (relapse / aio), firmware **7.00 - 13.60**.
+This repository contains a PS5 WebKit/userland research chain and a kernel
+exploit prototype for firmware **14.22**.
 
-Retail and testkit build. Devkits want the [relapse-dev](https://github.com/soniciso1/relapse-dev) build instead.
+## Current status
 
-Open the page on the console and let it run. A successful run draws the payload menu
-in place and sends each ELF through the console'"'"'s own syscalls to `127.0.0.1:9021`,
-so no server-side support is needed and this works from any static host.
+No firmware is currently considered production-supported. The 14.22 package in
+[`offsets/1422.js`](offsets/1422.js) is research-only because its required kernel
+offsets are incomplete. The launcher intentionally refuses to run it until those
+offsets are supplied and verified.
 
-Supported: 7.00, 7.01, 7.20, 7.40, 7.60, 7.61, 8.00, 8.20, 8.40, 8.60, 9.00, 9.20,
-9.40, 9.60, 10.00, 10.01, 10.20, 10.40, 11.00, 11.20, 11.60, 12.00, 12.02, 12.20,
-12.40, 12.60, 12.70, 13.00, 13.20, 13.40, 13.42, 13.60.
+The repository also includes standalone probes under [`probes/`](probes/) and a
+payload menu for an already-jailbroken console. The payload menu is served by
+the host-side handlers in [`api/`](api/) because a browser cannot open the
+console's raw TCP port directly.
 
-10.60 and 11.40 are absent: those firmware images are missing the modules the offsets
-have to be read out of.
+## Running the host
 
-`elf.html` is a standalone payload menu for the already-jailbroken case. It needs a
-host that runs code and can reach the console (`api/` ships PHP and node handlers),
-so it does not work on GitHub Pages - use the run page'"'"'s own menu there.
+```sh
+node api/serve.js
+```
+
+Open `http://<host>:8080/` from the PS5. The server forwards payload files to
+`127.0.0.1:9021` on the requesting console.
+
+## Adding a supported firmware
+
+1. Add a complete offset package at `offsets/<version>.js`.
+2. Verify every key required by `exploit.js`.
+3. Add the exact firmware version to `SUPPORTED` in `firmware.js`.
+4. Remove it from `RESEARCH` when it is no longer research-only.

