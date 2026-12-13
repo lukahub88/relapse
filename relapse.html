@@ -143,7 +143,7 @@ async function establishUserlandPrimitive() {
     await sleep(750);
 
     const carrier = await establishPrimitive({
-        maxAttempts: 24,
+        maxAttempts: 0,
         onEvent(tag, detail, attempt) {
             print((typeof attempt === "number" ? "[" + attempt + "] " : "") + tag
                 + (detail ? " " + detail : ""), "LOG-DEBUG");
@@ -167,6 +167,7 @@ async function establishUserlandPrimitive() {
 
     const p = globalThis.p;
     if (!p || typeof p.read8 !== "function") throw new Error("window.p was never published");
+    try { sessionStorage.removeItem("relapse.auto-retry"); } catch (e) {}
     print("primitive up (fakeCellReleased=" + fakeCellReleased() + ")", "LOG-INFO");
     return p;
 }

@@ -1629,8 +1629,10 @@ export function establishPrimitive(options) {
 
   if (criticalBarrier === defaultCriticalBarrier) ensureBarrierNode();
   attemptCeiling =
-    typeof opts.maxAttempts === "number" && opts.maxAttempts > 0
-      ? opts.maxAttempts
+    typeof opts.maxAttempts === "number" &&
+    Number.isFinite(opts.maxAttempts) &&
+    opts.maxAttempts > 0
+      ? Math.max(1, Math.floor(opts.maxAttempts))
       : 0;
 
   running = true;
