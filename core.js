@@ -622,7 +622,8 @@ function leakScopeObject() {
       return super.foo;
     }
   }
-  Leaker.prototype.__proto__ = new Proxy(
+
+  const prototypeProxy = new Proxy(
     {},
     {
       get: function (target, property, receiver) {
@@ -630,10 +631,32 @@ function leakScopeObject() {
       },
     },
   );
+  Leaker.prototype.__proto__ = prototypeProxy;
+
   const leak = Leaker.prototype.leak;
-  return (function () {
-    return leak();
-  })();
+  const instance = new Leaker();
+  const candidates = [
+    () => leak(),
+    () => instance.leak(),
+    () => leak.call(instance),
+    () => Reflect.apply(leak, Leaker.prototype, []),
+    () => leak.call(undefined),
+  ];
+
+  for (const getCandidate of candidates) {
+    try {
+      const candidate = getCandidate();
+      if (
+        candidate !== undefined &&
+        candidate !== null &&
+        (typeof candidate === "object" || typeof candidate === "function")
+      ) {
+        return candidate;
+      }
+    } catch {}
+  }
+
+  return undefined;
 }
 
 function prepareSymbolWrapper(F) {
