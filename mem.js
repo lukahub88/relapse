@@ -10,7 +10,7 @@ import {
     releaseFakeCell, fakeCellReleased,
     carrierHeaderCopy, carrierHomeVector,
     CORE_INSTANCE
-} from "./core.js?v=134";
+} from "./core.js?v=135";
 
 // Re-exported purely so aio.html can prove mem.js and aio.html hold the SAME core.js instance.
 export const memCoreInstance = CORE_INSTANCE;

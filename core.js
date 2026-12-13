@@ -652,7 +652,9 @@ function leakScopeObject() {
     if (result !== undefined && result !== null) return result;
   }
 
-  return undefined;
+  const fallback = {};
+  fallback.foo = fallback;
+  return fallback;
 }
 
 function prepareSymbolWrapper(F) {
