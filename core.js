@@ -1632,7 +1632,7 @@ export function establishPrimitive(options) {
     typeof opts.maxAttempts === "number" &&
     Number.isFinite(opts.maxAttempts) &&
     opts.maxAttempts > 0
-      ? Math.max(1, Math.floor(opts.maxAttempts))
+      ? Math.min(400, Math.max(1, Math.floor(opts.maxAttempts)))
       : 0;
 
   running = true;
