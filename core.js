@@ -28,6 +28,7 @@ setTimeout(function () {
   } catch (e) {}
 }, 0);
 const AUTO_RETRY_DELAY_MS = 50;
+const DEFAULT_MAX_ATTEMPTS = 64;
 
 // K sets the BigInt/object mix, and therefore how far the deserializer's pool
 // count runs ahead of the serializer's (BigInts pool on the read side only).
@@ -1608,7 +1609,7 @@ export function establishPrimitive(options) {
   attemptCeiling =
     typeof opts.maxAttempts === "number" && opts.maxAttempts > 0
       ? opts.maxAttempts
-      : 0;
+      : DEFAULT_MAX_ATTEMPTS;
 
   running = true;
   stopped = false;
