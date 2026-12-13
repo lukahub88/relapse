@@ -2,12 +2,151 @@
   "schemaVersion": 1,
   "firmwares": {
     "14.22": {
-      "status": "VERIFIED",
-      "addressSemantics": "UNKNOWN",
-      "supported": true,
-      "entries": [],
-      "source": "offsets/14.22.js",
-      "policy": "Do not populate addresses without a source artifact, module identity, and RVA/VA/file-offset classification."
+      "status": "research",
+      "source": "1422.js",
+      "built": "2026_1027",
+      "offsets": {
+        "kernelData": 13500416,
+        "allproc": 56336032,
+        "rootvnode": 65254672,
+        "securityFlags": 27803748,
+        "kaslr": {
+          "mode": "rtmsg2",
+          "retStatic": 11561065,
+          "retLow16": 26729,
+          "window": {
+            "lo": 11528945,
+            "hi": 11616657
+          },
+          "retSlot": 184,
+          "verifyByAllproc": true
+        },
+        "aio": {
+          "source": "scan-13.60",
+          "waiterSize": 56,
+          "groupWaiters": 80,
+          "groupSize": 88,
+          "requestSize": 40,
+          "group": {
+            "num": 0,
+            "state": 8,
+            "waiters": 80
+          },
+          "idTable": {
+            "pages": 544,
+            "slotStride": 48,
+            "entryType": 352
+          }
+        },
+        "proc": {
+          "pid": 188,
+          "ucred": 64,
+          "fd": 72,
+          "aioInfo": 3144,
+          "dynlib": 1000
+        },
+        "kernelPid": 0,
+        "ucred": {
+          "uid": 4,
+          "ruid": 8,
+          "svuid": 12,
+          "ngroups": 16,
+          "rgid": 20,
+          "svgid": 24,
+          "sceAuthId": 88,
+          "sceCaps": 96,
+          "sceCaps1": 104,
+          "sceAttrs": 128
+        },
+        "sysCoreAuthId": {
+          "lo": 7,
+          "hi": 1207959552
+        },
+        "filedesc": {
+          "files": 0,
+          "cdir": 8,
+          "rdir": 16,
+          "jdir": 24
+        },
+        "filedescTable": {
+          "nfiles": 0,
+          "ofiles": 8,
+          "entryStride": 48,
+          "fileData": 0
+        },
+        "pipe": {
+          "count": 0,
+          "in": 4,
+          "out": 8,
+          "size": 12,
+          "buffer": 16,
+          "pair": 232,
+          "defaultSize": 16384
+        },
+        "dynlib": {
+          "syscallStart": 240,
+          "syscallEnd": 248,
+          "restrictFlags": 280,
+          "libkernelRef": 24
+        },
+        "vmsapce": {
+          "pRoot": 464,
+          "vmPmap": 744
+        },
+        "oid": null,
+        "oidHint": {
+          "originalKind": 2147778562,
+          "writableKind": 1879343106,
+          "v1360": {
+            "aBase": 42790760,
+            "bBase": 42790464,
+            "cBase": 46079032,
+            "cMib": [
+              9,
+              8
+            ]
+          },
+          "scanWindow": 1048576,
+          "scanBaseHint": 42790760
+        },
+        "walkCounter": null,
+        "walkCounterHint": {
+          "addr1360": 64500152,
+          "mib": [
+            9,
+            7
+          ]
+        },
+        "nodeMutex": null,
+        "nodeMutexHint": {
+          "v1360": 27900600
+        },
+        "rodataProbe": null,
+        "rodataProbeHint": {
+          "rva1360": 20421996,
+          "text": "_aio_submit_cmd\u0000_aio_multi_wait"
+        },
+        "gadgetmap": null,
+        "syscall_map": null,
+        "wk": null,
+        "tuning": {
+          "waiters": 18,
+          "requests": 13,
+          "churnBefore": 32,
+          "churnAfter": 256,
+          "sprays": 64,
+          "workerBlockers": 24,
+          "waitTimeoutUs": 10000
+        }
+      },
+      "missing": [
+        "oid.a/b/c (absolute sysctl_oid addresses in 14.22 rodata)",
+        "walkCounter.addr (mib [9,7])",
+        "nodeMutex",
+        "rodataProbe.rva (string _aio_submit_cmd)",
+        "gadgetmap / syscall_map (rva in 14.22 libkernel)",
+        "wk_* (14.22 WebKit offsets)"
+      ]
     }
   }
 }
