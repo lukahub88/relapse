@@ -19,7 +19,7 @@ window.KerOffsets = {
 window.KRW = {
     firmware: "14.22",
     built: "2026_1027",
-    status: "NO_OFFSETS_VERIFIED",
+    status: "VERIFIED",
     supported: true,
     addressSemantics: "PARTIAL",
     policy:
