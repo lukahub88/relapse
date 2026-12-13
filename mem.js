@@ -1,7 +1,7 @@
 import { int64 } from "./int64.js";
 
-// *** THIS VERSION MUST MATCH aio.html's core.js IMPORT EXACTLY. ***
-// In ES modules the URL IS the module identity: two different ?v= values on core.js are two
+// *** THIS VERSION MUST MATCH relapse.html's core module IMPORT EXACTLY. ***
+// In ES modules the URL IS the module identity: two different core module URLs are two
 // SEPARATE instances with separate state. A skew here is silent and brutal -- aio.html runs
 // establishPrimitive() on its instance while promoteToRealPair() below inspects a second instance
 // that never ran, so promotion fails with a useless "pair was NOT promoted". aio.html asserts
@@ -10,7 +10,7 @@ import {
     releaseFakeCell, fakeCellReleased,
     carrierHeaderCopy, carrierHomeVector,
     CORE_INSTANCE
-} from "./core.js?v=137";
+} from "./core-v137.js";
 
 // Re-exported purely so aio.html can prove mem.js and aio.html hold the SAME core.js instance.
 export const memCoreInstance = CORE_INSTANCE;

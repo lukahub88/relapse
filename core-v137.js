@@ -1645,7 +1645,7 @@ export function establishPrimitive(options) {
   });
 }
 
-// Unique per MODULE INSTANCE. Two different "./core.js?v=N" URLs produce two different objects,
+// Unique per MODULE INSTANCE. Two different core module URLs produce two different objects,
 // which is exactly the skew that silently broke promotion once. aio.html compares this against
 // mem.js's re-exported copy and refuses to run if they differ.
 export const CORE_INSTANCE = { id: "core.js", t: Date.now(), r: Math.random() };
