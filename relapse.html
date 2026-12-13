@@ -178,6 +178,15 @@ async function run() {
     await offsetsReady;
     print("firmware " + window.fw_str, "LOG-INFO");
 
+    if (window.KRW && window.KRW.supported === false) {
+        print(
+            "UNSUPPORTED: firmware " + window.fw_str +
+            " has no verified offsets; payloads are unavailable",
+            "LOG-ERROR"
+        );
+        return;
+    }
+
     const p = await establishUserlandPrimitive();
 
     // Imported here rather than at the top of the file on purpose: a module's
