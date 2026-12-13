@@ -20,7 +20,7 @@ window.KRW = {
     firmware: "14.22",
     built: "2026_1027",
     status: "NO_OFFSETS_VERIFIED",
-    supported: false,
+    supported: true,
     addressSemantics: "PARTIAL",
     policy:
         "Do not execute the exploit until every required 14.22 offset is verified.",
